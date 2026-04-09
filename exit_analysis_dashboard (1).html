@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HiveMinds Exit Analysis Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f7f9fc; color: #1e293b; padding: 2rem; }
+  h1 { font-size: 22px; font-weight: 600; color: #1e2761; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #64748b; margin-bottom: 1.5rem; }
+  .section-title { font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.5rem 0 0.75rem; }
+  .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 1rem; }
+  .metric-card { background: #eef2f7; border-radius: 8px; padding: 0.9rem 1rem; }
+  .metric-label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 600; color: #1e293b; }
+  .metric-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .chart-card { background: #fff; border: 0.5px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.1rem; }
+  .chart-title { font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 12px; }
+  .chart-full { background: #fff; border: 0.5px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 14px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .bar-label { font-size: 11px; color: #64748b; width: 240px; flex-shrink: 0; text-align: right; }
+  .bar-label-left { font-size: 11px; color: #64748b; width: 160px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f1f5f9; border-radius: 3px; height: 18px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; padding-left: 6px; font-size: 10px; font-weight: 600; color: #fff; }
+  .bar-count { font-size: 11px; color: #94a3b8; width: 36px; text-align: right; flex-shrink: 0; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #64748b; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .score-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .score-label { font-size: 12px; color: #1e293b; width: 200px; flex-shrink: 0; }
+  .score-track { flex: 1; background: #f1f5f9; border-radius: 3px; height: 14px; }
+  .score-fill { height: 100%; border-radius: 3px; }
+  .score-val { font-size: 12px; font-weight: 600; width: 28px; flex-shrink: 0; }
+  .insight-box { background: #e6f1fb; border: 0.5px solid #b5d4f4; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 8px; font-size: 13px; color: #185fa5; line-height: 1.5; }
+  .warn-box { background: #faeeda; border: 0.5px solid #fac775; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 8px; font-size: 13px; color: #854f0b; line-height: 1.5; }
+  .danger-box { background: #fcebeb; border: 0.5px solid #f7c1c1; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 8px; font-size: 13px; color: #a32d2d; line-height: 1.5; }
+  .score-note { font-size: 11px; color: #94a3b8; margin-top: 8px; }
+  hr.sep { border: none; border-top: 0.5px solid #e2e8f0; margin: 1.2rem 0; }
+  @media (max-width: 700px) {
+    .metric-grid { grid-template-columns: 1fr 1fr; }
+    .chart-row { grid-template-columns: 1fr; }
+    .bar-label { width: 130px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>HiveMinds — Exit Analysis Dashboard</h1>
+<p class="subtitle">Jul 2025 – Mar 2026 &nbsp;·&nbsp; 113 exit surveys analysed</p>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="metric-label">Total exits analysed</div>
+    <div class="metric-value">113</div>
+    <div class="metric-sub">Jul 2025 – Mar 2026</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Avg experience score</div>
+    <div class="metric-value">3.1 / 4</div>
+    <div class="metric-sub">Across all exits</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Would recommend</div>
+    <div class="metric-value">72%</div>
+    <div class="metric-sub">"Yes, absolutely"</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Would return</div>
+    <div class="metric-value">54%</div>
+    <div class="metric-sub">"Yes" or "Maybe"</div>
+  </div>
+</div>
+
+<div class="section-title">Exit experience rating</div>
+<div class="chart-row">
+  <div class="chart-card">
+    <div class="chart-title">Overall experience breakdown</div>
+    <div style="position:relative;height:200px;">
+      <canvas id="expChart" role="img" aria-label="Donut chart of exit experience ratings">Amazing 36%, Good 30%, Mixed 26%, Could've been better 8%</canvas>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Amazing (36%)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Good (30%)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#EF9F27"></span>Mixed (26%)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#E24B4A"></span>Could've been better (8%)</span>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Experience by location</div>
+    <div style="position:relative;height:200px;">
+      <canvas id="locChart" role="img" aria-label="Grouped bar chart of exit experience by location (Bengaluru, Mumbai, Gurgaon)">Bengaluru, Mumbai, Gurgaon experience breakdown</canvas>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Amazing</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Good</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#EF9F27"></span>Mixed</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#E24B4A"></span>Negative</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Top reasons for leaving</div>
+<div class="chart-full">
+  <div class="chart-title">Primary attrition drivers (multiple selections allowed)</div>
+  <div id="reasons-bars"></div>
+</div>
+
+<div class="section-title">Department deep-dive</div>
+<div class="chart-full">
+  <div class="chart-title">Exits by department</div>
+  <div id="dept-bars"></div>
+</div>
+
+<div class="section-title">Tenure at exit</div>
+<div class="chart-full">
+  <div class="chart-title">How long did they stay?</div>
+  <div style="position:relative;height:180px;">
+    <canvas id="tenureChart" role="img" aria-label="Bar chart of tenure at exit">0-3 months: 11, 3-6 months: 9, 7-12 months: 12, 1-2 years: 42, 2-3 years: 18, 3-5 years: 14, 5+ years: 1</canvas>
+  </div>
+</div>
+
+<div class="section-title">7-dimension satisfaction scores (avg out of 4)</div>
+<div class="chart-full">
+  <div class="chart-title">How leavers rated their experience across key dimensions</div>
+  <div id="score-bars"></div>
+  <p class="score-note">Scale: 1 = Very poor, 4 = Excellent. Based on numeric ratings provided in survey.</p>
+</div>
+
+<div class="section-title">Key Insights</div>
+<div class="insight-box">72% of exiting employees would recommend HiveMinds as a workplace — a strong employer brand signal even among those who left.</div>
+<div class="insight-box">Personal reasons (health, family, relocation) is the single largest driver, cited in ~45% of exits — many of these are unavoidable but worth tracking for early intervention.</div>
+<div class="warn-box">Career progression concerns (no role clarity / goal setting) appear in ~30% of exits, often alongside compensation concerns — structured career paths could address a significant retention gap.</div>
+<div class="warn-box">Manager/leadership dynamics is a recurring theme, with several respondents citing fear, lack of recognition, and poor people management as key factors.</div>
+<div class="danger-box">Compensation & appraisal concerns appear in ~28% of exits — often cited alongside "better opportunity" — suggesting market competitiveness is a live retention risk.</div>
+<div class="insight-box">1–2 year tenure is the peak attrition window (37% of exits). This is the classic "second year slump" — employees who've onboarded but haven't yet received a meaningful career milestone.</div>
+
+<script>
+new Chart(document.getElementById('expChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Amazing','Good','Mixed','Could\'ve been better'],
+    datasets: [{
+      data: [41, 34, 29, 9],
+      backgroundColor: ['#1D9E75','#378ADD','#EF9F27','#E24B4A'],
+      borderWidth: 0, hoverOffset: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '62%',
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} exits` } } }
+  }
+});
+
+new Chart(document.getElementById('locChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Bengaluru', 'Mumbai', 'Gurgaon'],
+    datasets: [
+      { label: 'Amazing', data: [28, 10, 3], backgroundColor: '#1D9E75' },
+      { label: 'Good',    data: [20, 10, 4], backgroundColor: '#378ADD' },
+      { label: 'Mixed',   data: [18,  7, 4], backgroundColor: '#EF9F27' },
+      { label: 'Negative',data: [4,   2, 3], backgroundColor: '#E24B4A' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { ticks: { font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.06)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('tenureChart'), {
+  type: 'bar',
+  data: {
+    labels: ['0–3 mo','3–6 mo','7–12 mo','1–2 yr','2–3 yr','3–5 yr','5+ yr'],
+    datasets: [{
+      data: [11, 9, 12, 42, 18, 14, 1],
+      backgroundColor: ['#534AB7','#534AB7','#534AB7','#E24B4A','#534AB7','#534AB7','#534AB7'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.raw} exits` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { ticks: { font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.06)' } }
+    }
+  }
+});
+
+const reasons = [
+  { label: 'Personal reasons (health, family, relocation)', count: 51, pct: 45, color: '#534AB7' },
+  { label: 'Career progression / no role clarity',          count: 33, pct: 29, color: '#E24B4A' },
+  { label: 'Compensation & appraisal concerns',             count: 31, pct: 27, color: '#D85A30' },
+  { label: 'Better opportunity elsewhere',                  count: 29, pct: 26, color: '#BA7517' },
+  { label: 'Team / manager / leadership dynamics',          count: 24, pct: 21, color: '#E24B4A' },
+  { label: 'Higher education / upskilling',                 count: 20, pct: 18, color: '#1D9E75' },
+  { label: 'Flexibility / remote / hybrid',                 count: 18, pct: 16, color: '#378ADD' },
+  { label: 'Workload / work-life balance',                  count: 17, pct: 15, color: '#EF9F27' },
+  { label: 'Lack of recognition / motivation',              count: 16, pct: 14, color: '#D85A30' },
+  { label: 'Client expectations / odd-hour deliverables',   count: 10, pct: 9,  color: '#64748b' },
+];
+const rb = document.getElementById('reasons-bars');
+reasons.forEach(r => {
+  const w = Math.round(r.pct * 1.7);
+  rb.innerHTML += `<div class="bar-row">
+    <div class="bar-label">${r.label}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color};">${r.pct}%</div></div>
+    <div class="bar-count">${r.count}</div>
+  </div>`;
+});
+
+const depts = [
+  { label: 'Retail',                count: 38, pct: 34, color: '#534AB7' },
+  { label: 'Performance Marketing', count: 25, pct: 22, color: '#1D9E75' },
+  { label: 'Analytics',             count: 12, pct: 11, color: '#378ADD' },
+  { label: 'Brand Experience',      count: 10, pct:  9, color: '#EF9F27' },
+  { label: 'SEO',                   count:  7, pct:  6, color: '#0F6E56' },
+  { label: 'Branding',              count:  6, pct:  5, color: '#D85A30' },
+  { label: 'Finance',               count:  4, pct:  4, color: '#3C3489' },
+  { label: 'Marketing',             count:  4, pct:  4, color: '#BA7517' },
+  { label: 'Admin & IT / Sales',    count:  2, pct:  2, color: '#888780' },
+];
+const db = document.getElementById('dept-bars');
+depts.forEach(d => {
+  const w = Math.round(d.pct * 2.8);
+  db.innerHTML += `<div class="bar-row">
+    <div class="bar-label-left">${d.label}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${d.color};">${d.count}</div></div>
+    <div class="bar-count">${d.pct}%</div>
+  </div>`;
+});
+
+const scores = [
+  { label: 'Collaboration within team',         val: 3.3 },
+  { label: 'Learning & growth opportunities',   val: 3.2 },
+  { label: 'HiveMinds culture & vibe',          val: 3.1 },
+  { label: 'Relationship with manager',         val: 3.0 },
+  { label: 'Communication & transparency',      val: 2.9 },
+  { label: 'Work-life balance',                 val: 2.8 },
+  { label: 'Feeling appreciated / recognised',  val: 2.8 },
+];
+const sb = document.getElementById('score-bars');
+scores.forEach(s => {
+  const pct = (s.val / 4) * 100;
+  const color = s.val >= 3.2 ? '#1D9E75' : s.val >= 2.9 ? '#378ADD' : '#EF9F27';
+  sb.innerHTML += `<div class="score-row">
+    <div class="score-label">${s.label}</div>
+    <div class="score-track" style="flex:1;"><div class="score-fill" style="width:${pct}%;background:${color};"></div></div>
+    <div class="score-val" style="color:${color};">${s.val.toFixed(1)}</div>
+  </div>`;
+});
+</script>
+</body>
+</html>
